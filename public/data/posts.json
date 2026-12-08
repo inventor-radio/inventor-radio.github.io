@@ -1,5 +1,20 @@
 {
-  "channel": "",
+  "channel": "Radio Inventor 📻",
   "demo": false,
-  "posts": []
+  "posts": [
+    {
+      "id": 36,
+      "chatId": -1003995055891,
+      "date": 1796747457,
+      "kind": "audio",
+      "title": "Спитай-у-чата-джипіті",
+      "performer": "",
+      "caption": "Тестове аудіо для сайту радіостанції. Як символічно, що це пісня, в якій згадується ШІ :)",
+      "duration": 152,
+      "link": null,
+      "fileUid": "AgAD0rQAAsGByUg",
+      "src": "media/1003995055891-36.m4a",
+      "thumb": null
+    }
+  ]
 }
