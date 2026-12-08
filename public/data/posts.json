@@ -3,6 +3,20 @@
   "demo": false,
   "posts": [
     {
+      "id": 37,
+      "chatId": -1003995055891,
+      "date": 1796749778,
+      "kind": "audio",
+      "title": "EV_08.12.2026",
+      "performer": "",
+      "caption": "Зимовий ефір, який додає ведучих на радіо 🪄️\nRadio Inventor: твоя шкільна хвиля 📡\n\nВедучі: Остап Царенок, Софія Царенок, пан Костянтин :)",
+      "duration": 908,
+      "link": null,
+      "fileUid": "AgADo7UAAsGByUg",
+      "src": "media/1003995055891-37.mp3",
+      "thumb": "media/1003995055891-37-cover.jpg"
+    },
+    {
       "id": 36,
       "chatId": -1003995055891,
       "date": 1796747457,
