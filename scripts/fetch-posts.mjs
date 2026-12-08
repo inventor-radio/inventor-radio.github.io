@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 loadEnv(path.join(ROOT, '.env'));
 
-const BOT_TOKEN = process.env.BOT_TOKEN;
+const BOT_TOKEN = (process.env.BOT_TOKEN || '').trim();
 const CHANNEL = (process.env.CHANNEL || '').trim();
 const MAX_POSTS = Number(process.env.MAX_POSTS) || 30;
 const API_BASE = process.env.TELEGRAM_API || 'https://api.telegram.org';
@@ -34,15 +34,29 @@ const writeJson = async (f, v) => {
   await fs.writeFile(f, JSON.stringify(v, null, 2) + '\n');
 };
 
+// текст помилки разом із причиною (напр. ENOTFOUND, ECONNRESET)
+const describe = e => [e.message, e.cause?.code, e.cause?.message].filter(Boolean).join(' / ');
+
 async function tg(method, params = {}) {
-  const r = await fetch(`${API_BASE}/bot${BOT_TOKEN}/${method}`, {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
-    body: JSON.stringify(params),
-  });
-  const j = await r.json();
-  if (!j.ok) throw Object.assign(new Error(`${method}: ${j.description}`), { tg: j });
-  return j.result;
+  let lastErr;
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    try {
+      const r = await fetch(`${API_BASE}/bot${BOT_TOKEN}/${method}`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(params),
+      });
+      const j = await r.json();
+      if (!j.ok) throw Object.assign(new Error(`${method}: ${j.description}`), { tg: j });
+      return j.result;
+    } catch (e) {
+      if (e.tg) throw e; // Telegram відповів помилкою — повтор не допоможе
+      lastErr = e;
+      console.warn(`${method}: мережева помилка (${describe(e)}), спроба ${attempt}/3`);
+      if (attempt < 3) await new Promise(r => setTimeout(r, 3000 * attempt));
+    }
+  }
+  throw lastErr;
 }
 
 async function download(fileId, baseName, fallbackExt) {
@@ -172,4 +186,4 @@ function loadEnv(file) {
   }
 }
 
-main().catch(e => { console.error('Помилка:', e.message); process.exit(1); });
+main().catch(e => { console.error('Помилка:', describe(e)); process.exit(1); });
