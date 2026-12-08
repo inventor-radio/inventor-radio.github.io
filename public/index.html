@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Аудіо ліцею Inventor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Фігури бренду (використовуються через <use>) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="s-half" viewBox="0 0 24 24"><path d="M2 7h20a10 10 0 0 1-20 0z" fill="#FF0000"/></symbol>
+    <symbol id="s-ring" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="#2DAA4F" stroke-width="6"/></symbol>
+    <symbol id="s-star" viewBox="0 0 24 24"><path d="M2 2Q12 8 22 2Q16 12 22 22Q12 16 2 22Q8 12 2 2z" fill="#FEE74C"/></symbol>
+    <symbol id="s-wave" viewBox="0 0 24 24"><path d="M3 13c0-6 6-6 6 0s6 6 6 0 6-6 6 0" fill="none" stroke="#00BDF2" stroke-width="4" stroke-linecap="round"/></symbol>
+  </svg>
+
+  <div class="topline">
+    <div class="wrap">
+      <span>Ліцей Inventor на Осокорках</span>
+      <a href="https://school.inventorschool.org.ua/" target="_blank" rel="noopener">school.inventorschool.org.ua</a>
+    </div>
+  </div>
+
+  <header class="header">
+    <div class="wrap">
+      <a class="logo" href="./" aria-label="Inventor Ліцей — на головну">
+        <span class="logo-main">INVENTOR</span><span class="logo-sub">ЛІЦЕЙ</span>
+      </a>
+      <div class="channel">
+        <span class="live" aria-hidden="true"></span>
+        <span id="channel">Завантаження…</span>
+        <span id="demo-badge" class="badge" hidden>демо</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap" aria-label="Останній випуск">
+      <div class="info">
+        <p class="label"><svg class="mark"><use href="#s-half"/></svg><span id="hero-label">Останній випуск</span></p>
+        <h1 id="title">—</h1>
+        <p class="performer" id="performer"></p>
+        <p class="caption" id="caption"></p>
+        <p class="meta"><span id="date"></span> <a id="tg-link" target="_blank" rel="noopener" hidden>відкрити в Telegram</a></p>
+
+        <div class="player">
+          <div class="controls">
+            <button class="icon" id="prev" aria-label="Попередній">
+              <svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg>
+            </button>
+            <button class="play" id="play" aria-label="Відтворити">
+              <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              <svg class="i-pause" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+            </button>
+            <button class="icon" id="next" aria-label="Наступний">
+              <svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5l11 7-11 7z"/></svg>
+            </button>
+            <label class="volume">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+              <input type="range" id="vol" min="0" max="1" step="0.01" value="1" aria-label="Гучність">
+            </label>
+          </div>
+          <div class="seek-row">
+            <span class="time" id="cur">0:00</span>
+            <input type="range" id="seek" min="0" max="1000" value="0" aria-label="Позиція">
+            <span class="time" id="dur">0:00</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="cover" id="cover">
+        <svg class="shape sh-half"><use href="#s-half"/></svg>
+        <svg class="shape sh-ring"><use href="#s-ring"/></svg>
+        <svg class="shape sh-star"><use href="#s-star"/></svg>
+        <svg class="shape sh-wave"><use href="#s-wave"/></svg>
+        <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <span class="cover-word">INVENTOR</span>
+        <img id="cover-img" alt="" hidden>
+      </div>
+    </section>
+
+    <section class="list" aria-label="Плейлист">
+      <div class="wrap">
+        <div class="list-head">
+          <h2>Останні пости</h2>
+          <span id="count"></span>
+        </div>
+        <ol id="playlist"></ol>
+        <p id="empty" class="empty" hidden>Поки що в каналі немає аудіо. Опублікуйте трек — він з’явиться тут автоматично.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <span>© Ліцей Inventor на Осокорках</span>
+      <a href="https://school.inventorschool.org.ua/" target="_blank" rel="noopener">Сайт ліцею</a>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
